@@ -1,13 +1,28 @@
 # Summary
 This project is inspired by https://github.com/intel/ISALgo
 # Prerequisites
-ISA-l
+Install ISA-L and its development headers. The Go package uses cgo to link
+against the installed `libisal` and has been tested with
+[ISA-L v2.32.1](https://github.com/intel/isa-l/releases/tag/v2.32.1).
 
 # How to build
-If ISA-l is not in a standard Linux path, please replace the paths accordingly.
+With ISA-L installed in a standard search path, run `go build ./...`. For a
+custom installation, adjust the include and library paths:
+
+```sh
+CGO_CFLAGS='-I/opt/isa-l/include' CGO_LDFLAGS='-L/opt/isa-l/lib' go build ./...
 ```
-CGO_CFLAGS='-I/opt/isal-l/include -L/opt/isal-l/lib -lisa' CGO_LDFLAGS='-L/opt/isal-l/lib' go build
-```
+
+For a shared library, make sure the same library directory is also on the
+runtime loader's search path.
+
+# Release tags
+Use a plain tag such as `v2.32.1` for the Go module release. Once the tag has
+been published, users can run `go get github.com/zjj/ISALgo2/v2@v2.32.1`.
+
+For a snapshot tag, follow the existing `v2.31.1+bf82eb16` example:
+`v2.32.1+<8-character commit SHA>`. To select that snapshot with `go get`,
+use its commit SHA rather than the tag with build metadata.
 
 # examples
 
